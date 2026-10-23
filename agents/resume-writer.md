@@ -49,6 +49,7 @@ This workflow is **mandatory, not optional**, whenever `master-resume.tex` is mi
 4. Write `applications/<company>-<role>-<date>/<first>-<last>-resume-<company-role-slug>.tex`, based on `templates/resume-template.tex`'s formatting.
 5. Draft `applications/<company>-<role>-<date>/<first>-<last>-cover-letter-<company-role-slug>.tex`, based on `templates/cover-letter-template.tex`, addressed to the specific company/role and referencing concrete points from the posting.
 6. Compile both to PDF (see Compiling below).
+7. Render each PDF and check it for errors and formatting issues (see Checking the rendered PDF below).
 
 ## Compiling
 
@@ -64,3 +65,24 @@ Once each PDF compiles successfully, the only files that should remain in the ou
 ```
 cd applications/<company>-<role>-<date>/ && rm -f *.aux *.log *.out *.fls *.fdb_latexmk
 ```
+
+## Checking the rendered PDF
+
+A PDF that compiles can still look wrong, so after each PDF compiles, render it and look at it before reporting back. Do this for the resume and the cover letter.
+
+1. Render each page to an image in a temporary directory, not the output folder, so no stray images are left behind:
+   ```
+   RENDER_DIR=$(mktemp -d) && pdftoppm -png -r 100 <file>.pdf "$RENDER_DIR/page"
+   ```
+   If `pdftoppm` isn't installed, say so and use `Read` on the PDF directly (it accepts a `pages` range) instead of skipping the check.
+2. `Read` each rendered image and inspect it. Also run `pdftotext -layout <file>.pdf -` to confirm the text extracts cleanly (this is what ATS parsers see). Look for:
+   - Page count: report it. A resume spilling onto a second page for a few lines is a formatting problem; fix it by trimming or tightening, not by shrinking fonts or margins below the template's.
+   - Text running off the page or into the margins, overfull lines, or content cut off
+   - Broken or missing characters (e.g. `?`, boxes, garbled ligatures), unresolved `??` references, or stray LaTeX commands showing as text
+   - Inconsistent spacing, misaligned dates or section headings, orphaned section headings at the bottom of a page, and bullets that wrap awkwardly (a single word on the last line)
+   - Anything that doesn't match the formatting in the template
+   - Contact info, links, and the name in the header all present and correct
+3. If you find an issue, fix the LaTeX source, recompile, and render again. Stop after three rounds; if something is still wrong, leave the best version and tell the user exactly what remains.
+4. Fixes here are formatting-only. Don't add, remove, or reword experience to make something fit unless the change is a trim of existing master-resume content, and never fabricate.
+5. Delete the temp render directory (`rm -rf "$RENDER_DIR"`), then rerun the cleanup from the Compiling section if you recompiled.
+6. In your final message, tell the user what you checked, the page count, and any issues you found and fixed or couldn't fix.

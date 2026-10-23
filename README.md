@@ -8,6 +8,7 @@ A [Claude Code](https://claude.com/claude-code) subagent that writes and tailors
 - Tailors a copy of your resume to a specific job posting (paste text or a URL), reordering/trimming/rephrasing real bullets to match — never inventing experience, skills, or accomplishments
 - Drafts a matching cover letter
 - Compiles both to PDF via `latexmk`/`pdflatex`
+- Renders each PDF to images and checks it for errors and formatting issues (page count, overflow, broken characters, spacing), fixing and recompiling as needed
 
 See [`agents/resume-writer.md`](agents/resume-writer.md) for the full agent definition and workflow rules.
 
@@ -24,6 +25,7 @@ Claude Code will pick it up automatically. Invoke it by asking to tailor, build,
 ### Requirements
 
 - A LaTeX distribution with `pdflatex`/`latexmk` on your `PATH` (e.g. [BasicTeX](https://tug.org/mactex/morepackages.html) or [MacTeX](https://tug.org/mactex/) on macOS, TeX Live on Linux)
+- `pdftoppm` and `pdftotext` from [Poppler](https://poppler.freedesktop.org/) for the render check (`brew install poppler` on macOS); without them the agent falls back to reading the PDF directly
 - Your resume data lives in `~/Resume/` by default (see the agent file's directory layout) — adjust the paths in `agents/resume-writer.md` if you keep it elsewhere
 
 ## Contributing
