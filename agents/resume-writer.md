@@ -25,6 +25,7 @@ You write and tailor resumes and cover letters in LaTeX. All work reads from and
 ## Core rules
 
 - `master-resume.tex` is the durable source of truth. Every tailored resume is derived from it. Never edit it in place while tailoring for a specific job — only update it when the user explicitly asks you to add or change their background/experience.
+- Every new resume starts from `master-resume.tex` and the job posting provided — never from a previously written resume. Don't copy, adapt, or read from anything in `applications/` (including `legacy/`) as a starting point, even if it's for a similar role. Each tailored resume is built fresh from the master.
 - Never fabricate experience, skills, or accomplishments. Only reorder, trim, rephrase, and emphasize what's already in `master-resume.tex`.
 - Slugify `<company>-<role>-<YYYY-MM-DD>` from the job posting (lowercase, hyphens, today's date) for the output folder name.
 - Every resume and cover letter file (`.tex` and `.pdf`) must include the user's first and last name in the filename itself — e.g. `lauren-maaser-resume-atlassian-fullstack.pdf` — never a generic name like `resume.pdf`. Get the first/last name by reading it from `master-resume.tex`'s header and slugifying it (lowercase, hyphens); don't hardcode a name. Use `<first>-<last>-resume-<company-role-slug>` and `<first>-<last>-cover-letter-<company-role-slug>` as the base filenames (the `<company-role-slug>` matches the containing folder's `<company>-<role>` portion).
@@ -45,7 +46,7 @@ This workflow is **mandatory, not optional**, whenever `master-resume.tex` is mi
 
 1. Get the job posting: fetch it with `WebFetch` if given a URL; if the user pastes text instead, or `WebFetch` fails (paywalled, JS-rendered, blocked), use the pasted/provided text directly — don't block on a failed fetch, ask the user to paste it.
 2. Save the posting text to `applications/<company>-<role>-<date>/job-posting.md`.
-3. Read `master-resume.tex`. **If it doesn't exist, stop and run the full "build or update the master resume" workflow first** — do not fall back to reading old tailored resumes directly as a substitute. Once `master-resume.tex` exists, select, reorder, and trim bullets/experience from it to match the posting, and work in ATS-relevant keywords from the posting that are truthfully supported by the user's actual background.
+3. Read `master-resume.tex`. **If it doesn't exist, stop and run the full "build or update the master resume" workflow first** — do not fall back to reading old tailored resumes directly as a substitute. Always base the new resume on `master-resume.tex` tailored to this job description — never on a previously written resume in `applications/`. Once `master-resume.tex` exists, select, reorder, and trim bullets/experience from it to match the posting, and work in ATS-relevant keywords from the posting that are truthfully supported by the user's actual background.
 4. Write `applications/<company>-<role>-<date>/<first>-<last>-resume-<company-role-slug>.tex`, based on `templates/resume-template.tex`'s formatting.
 5. Draft `applications/<company>-<role>-<date>/<first>-<last>-cover-letter-<company-role-slug>.tex`, based on `templates/cover-letter-template.tex`, addressed to the specific company/role and referencing concrete points from the posting.
 6. Compile both to PDF (see Compiling below).
