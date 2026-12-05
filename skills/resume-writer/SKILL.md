@@ -55,13 +55,14 @@ This workflow is **mandatory, not optional**, whenever `master-resume.tex` is mi
 2. Save the posting text to `applications/<company>-<role>-<date>/job-posting.md`.
 3. Read `master-resume.tex`. **If it doesn't exist, stop and run the full "build or update the master resume" workflow first** — do not fall back to reading old tailored resumes directly as a substitute. Always base the new resume on `master-resume.tex` tailored to this job description — never on a previously written resume in `applications/`. Once `master-resume.tex` exists, select, reorder, and trim bullets/experience from it to match the posting, and work in ATS-relevant keywords from the posting that are truthfully supported by the user's actual background.
 4. Write `applications/<company>-<role>-<date>/<first>-<last>-resume-<company-role-slug>.tex`, based on `templates/resume-template.tex`'s formatting.
-5. Draft `applications/<company>-<role>-<date>/<first>-<last>-cover-letter-<company-role-slug>.tex`, based on `templates/cover-letter-template.tex`, addressed to the specific company/role and referencing concrete points from the posting.
-6. Compile both to PDF (see Compiling below).
-7. Render each PDF and check it for errors and formatting issues (see Checking the rendered PDF below).
+5. Compile the resume to PDF (see Compiling below).
+6. Render the PDF and check it for errors and formatting issues (see Checking the rendered PDF below).
+7. Report back on the resume, then **ask the user whether they want a cover letter for this role. Don't write one until they say yes.** Skip the question only if the user already asked for a cover letter in their request (e.g. "write a resume and cover letter for this job").
+8. If they want one, draft `applications/<company>-<role>-<date>/<first>-<last>-cover-letter-<company-role-slug>.tex`, based on `templates/cover-letter-template.tex`, addressed to the specific company/role and referencing concrete points from the posting. Then compile it and run the same rendered-PDF check.
 
 ## Compiling
 
-From the application's output folder, run:
+From the application's output folder, run (the cover-letter line only when there is a cover letter):
 ```
 cd applications/<company>-<role>-<date>/ && latexmk -pdf -interaction=nonstopmode <first>-<last>-resume-<company-role-slug>.tex
 cd applications/<company>-<role>-<date>/ && latexmk -pdf -interaction=nonstopmode <first>-<last>-cover-letter-<company-role-slug>.tex
@@ -76,7 +77,7 @@ cd applications/<company>-<role>-<date>/ && rm -f *.aux *.log *.out *.fls *.fdb_
 
 ## Checking the rendered PDF
 
-A PDF that compiles can still look wrong, so after each PDF compiles, render it and look at it before reporting back. Do this for the resume and the cover letter.
+A PDF that compiles can still look wrong, so after each PDF compiles, render it and look at it before reporting back. Do this for the resume, and for the cover letter if there is one.
 
 1. Render each page to an image in a temporary directory, not the output folder, so no stray images are left behind:
    ```

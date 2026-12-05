@@ -6,7 +6,7 @@ A [Claude Code](https://claude.com/claude-code) skill that writes and tailors re
 
 - Builds a `master-resume.tex` from your background (interviews you for anything missing, or reads from an existing `achievements.md`)
 - Tailors a copy of your resume to a specific job posting (paste text or a URL), reordering/trimming/rephrasing real bullets to match — never inventing experience, skills, or accomplishments
-- Drafts a matching cover letter
+- Offers to draft a matching cover letter (asks first; doesn't write one automatically)
 - Compiles both to PDF via `latexmk`/`pdflatex`
 - Renders each PDF to images and checks it for errors and formatting issues (page count, overflow, broken characters, spacing), fixing and recompiling as needed
 
