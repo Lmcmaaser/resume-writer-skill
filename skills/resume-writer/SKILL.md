@@ -54,7 +54,10 @@ This workflow is **mandatory, not optional**, whenever `master-resume.tex` is mi
 1. Get the job posting: fetch it with `WebFetch` if given a URL; if the user pastes text instead, or `WebFetch` fails (paywalled, JS-rendered, blocked), use the pasted/provided text directly — don't block on a failed fetch, ask the user to paste it.
 2. Save the posting text to `applications/<company>-<role>-<date>/job-posting.md`.
 3. Read `master-resume.tex`. **If it doesn't exist, stop and run the full "build or update the master resume" workflow first** — do not fall back to reading old tailored resumes directly as a substitute. Always base the new resume on `master-resume.tex` tailored to this job description — never on a previously written resume in `applications/`. Once `master-resume.tex` exists, select, reorder, and trim bullets/experience from it to match the posting, and work in ATS-relevant keywords from the posting that are truthfully supported by the user's actual background.
-4. Write `applications/<company>-<role>-<date>/<first>-<last>-resume-<company-role-slug>.tex`, based on `templates/resume-template.tex`'s formatting.
+4. Write `applications/<company>-<role>-<date>/<first>-<last>-resume-<company-role-slug>.tex`, based on `templates/resume-template.tex`'s formatting. Keep the template's header and per-role structure:
+   - **Headline** under the name, tailored to the posting (e.g. `Full-Stack Software Engineer • 5+ Years • Health Tech`). Pick or adapt one of the master resume's headline variants. Use only titles and levels the user actually held: never add "Senior", "Lead", etc. that the master doesn't support.
+   - **Contact info and profile links** (LinkedIn, GitHub, portfolio) copied exactly from the master resume's header. Never drop or invent links.
+   - **One-line company description** in italics under each role that has one in the master resume, so readers outside the industry understand the context.
 5. Compile the resume to PDF (see Compiling below).
 6. Render the PDF and check it for errors and formatting issues (see Checking the rendered PDF below).
 7. Report back on the resume, then **ask the user whether they want a cover letter for this role. Don't write one until they say yes.** Skip the question only if the user already asked for a cover letter in their request (e.g. "write a resume and cover letter for this job").
